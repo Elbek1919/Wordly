@@ -13,8 +13,10 @@ const fail = (status, message) => Object.assign(new Error(message), { status });
 
 async function route(path, q, ip) {
   if (path === '/api/config') return {
-    supabaseUrl: (process.env.SUPABASE_URL || '').replace(/\/$/, ''),
-    supabaseKey: process.env.SUPABASE_ANON_KEY || '', // anon kalit ochiq bo'lishi mo'ljallangan (RLS himoyalaydi)
+    // Publishable kalit brauzerda ochiq bo'lishi uchun mo'ljallangan (ma'lumotni RLS himoyalaydi).
+    // Maxfiy (secret) kalitni bu yerga hech qachon yozmang.
+    supabaseUrl: (process.env.SUPABASE_URL || 'https://lbufmmaptoqjxprqbnyq.supabase.co').replace(/\/$/, ''),
+    supabaseKey: process.env.SUPABASE_ANON_KEY || 'sb_publishable_4fRffmbm_wqrUIAFMpEtPQ_CxFIJqQC',
     ai: !!process.env.ANTHROPIC_API_KEY,
   };
   if (path === '/api/news') { const { at, ...d } = await getNews(); return d; }

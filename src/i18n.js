@@ -1,0 +1,40 @@
+// key: [en, uz, ru]
+const S = {
+  home: ['Home','Bosh sahifa','Главная'], world: ['World','Dunyo','Мир'], politics: ['Politics','Siyosat','Политика'],
+  business: ['Business & Finance','Biznes va moliya','Бизнес и финансы'], technology: ['Technology','Texnologiya','Технологии'],
+  science: ['Science & Education','Fan va ta’lim','Наука и образование'], sports: ['Sports','Sport','Спорт'], health: ['Health','Salomatlik','Здоровье'],
+  environment: ['Environment','Atrof-muhit','Экология'], entertainment: ['Entertainment','Ko‘ngilochar','Развлечения'],
+  tagline: ['Understand the World. Stay Informed.','Dunyoni anglang. Xabardor bo‘ling.','Понимайте мир. Будьте в курсе.'],
+  breaking: ['Breaking','Tezkor','Срочно'], latest: ['Latest News','So‘nggi yangiliklar','Последние новости'],
+  trending: ['Trending','Trendda','В тренде'], mostRead: ['Most Read','Ko‘p o‘qilgan','Читаемое'], mostReadLocal: ['Your most opened','Siz ko‘p ochganlar','Вы часто открывали'],
+  briefing: ['Daily Briefing','Kunlik sharh','Сводка дня'], sixty: ['News in 60 Seconds','60 soniyada yangiliklar','Новости за 60 секунд'],
+  timeline: ['Timeline','Xronologiya','Хронология'], saved: ['Saved','Saqlangan','Сохранённое'], forYou: ['For You','Siz uchun','Для вас'],
+  search: ['Search','Qidirish','Поиск'], searchHint: ['Title, keyword, category or country','Sarlavha, so‘z, rukn yoki davlat','Заголовок, слово, рубрика или страна'],
+  results: ['results','ta natija','результатов'], empty: ['Nothing here yet.','Hozircha hech narsa yo‘q.','Пока ничего нет.'],
+  loading: ['Loading…','Yuklanmoqda…','Загрузка…'], retry: ['Try again','Qayta urinish','Повторить'],
+  save: ['Save','Saqlash','Сохранить'], unsave: ['Saved ✓','Saqlandi ✓','Сохранено ✓'],
+  minRead: ['min read','daqiqa o‘qish','мин чтения'], original: ['Read the full article at','To‘liq maqola:','Полная статья:'],
+  excerpt: ['Excerpt from the publisher’s feed','Nashr lentasidan parcha','Отрывок из ленты издания'],
+  related: ['Related articles','O‘xshash maqolalar','Похожие статьи'], perspectives: ['Multiple perspectives','Turli manbalar','Разные источники'],
+  factCheck: ['Source check','Manbalar tekshiruvi','Проверка источников'],
+  multi: ['Reported by several outlets. This is not an independent verification.','Bir nechta nashr xabar qilgan. Bu mustaqil tasdiq emas.','Сообщают несколько изданий. Это не независимая проверка.'],
+  single: ['Unconfirmed here: only one of our sources carries this story.','Bu yerda tasdiqlanmagan: faqat bitta manbada bor.','Не подтверждено: сообщает только один из наших источников.'],
+  checks: ['Published fact checks','E’lon qilingan fakt-tekshiruvlar','Опубликованные проверки'], checkSearch: ['Search Google Fact Check Explorer','Google Fact Check Explorer’da qidirish','Искать в Google Fact Check Explorer'],
+  aiSummary: ['AI summary','AI xulosa','ИИ-сводка'], short: ['Short','Qisqa','Кратко'], medium: ['Medium','O‘rta','Средне'], detailed: ['Detailed','Batafsil','Подробно'],
+  aiLabel: ['AI-generated from publisher feed excerpts. Not original reporting; may contain errors.','AI nashrlar lentasidagi parchalardan yaratgan. Asl jurnalistika emas; xato bo‘lishi mumkin.','Создано ИИ по отрывкам из лент. Не оригинальная журналистика; возможны ошибки.'],
+  aiOff: ['AI features are not set up on this server.','Bu serverda AI sozlanmagan.','ИИ на этом сервере не настроен.'],
+  translate: ['AI translate','AI tarjima','ИИ-перевод'], showOriginal: ['Show original','Aslini ko‘rsatish','Оригинал'], generate: ['Generate','Yaratish','Создать'],
+  interests: ['Choose your interests','Qiziqishlaringizni tanlang','Выберите интересы'],
+  newsletter: ['Newsletter','Obuna','Рассылка'], subscribe: ['Subscribe','Obuna bo‘lish','Подписаться'], subscribed: ['You are on the list.','Ro‘yxatga qo‘shildingiz.','Вы в списке.'],
+  signin: ['Log in','Kirish','Войти'], signup: ['Sign up','Ro‘yxatdan o‘tish','Регистрация'], logout: ['Log out','Chiqish','Выйти'], profile: ['Profile','Profil','Профиль'],
+  email: ['Email','Email','Эл. почта'], password: ['Password (8+ characters)','Parol (kamida 8 belgi)','Пароль (от 8 символов)'], name: ['Name','Ism','Имя'],
+  forgot: ['Forgot password?','Parolni unutdingizmi?','Забыли пароль?'], recover: ['Send reset link','Tiklash havolasini yuborish','Отправить ссылку'],
+  newPass: ['Set new password','Yangi parol o‘rnatish','Новый пароль'], checkMail: ['Check your email.','Emailingizni tekshiring.','Проверьте почту.'], done: ['Saved.','Saqlandi.','Сохранено.'],
+  authOff: ['Accounts are not set up on this server yet. Saved articles stay in this browser.','Akkauntlar hali sozlanmagan. Saqlanganlar shu brauzerda qoladi.','Аккаунты не настроены. Сохранённое остаётся в этом браузере.'],
+  text: ['Text size','Matn o‘lchami','Размер текста'], theme: ['Toggle dark mode','Tungi rejim','Тёмная тема'], notFound: ['Article not found. It may have left the feed.','Maqola topilmadi. Lentadan chiqqan bo‘lishi mumkin.','Статья не найдена.'],
+  failed: ['Some sources are unavailable right now','Ayrim manbalar hozir ishlamayapti','Некоторые источники недоступны'],
+};
+export const LANGS = ['en', 'uz', 'ru'];
+export const translator = (lang) => (k) => S[k]?.[LANGS.indexOf(lang)] ?? k;
+export const CATEGORIES = ['world','politics','business','technology','science','sports','health','environment','entertainment'];
+export const label = (k) => S[k] || [];
